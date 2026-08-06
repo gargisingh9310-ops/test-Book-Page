@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Card with Modal</title>
+  <style>
+    /* Basic Page Setup */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f5f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* 1. Main Book Card */
+    .book-card {
+      width: 220px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Hover effect: Card pop hota hai */
+    .book-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .book-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .book-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin: 12px 0 6px 0;
+    }
+
+    .book-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #27ae60;
+      margin: 0;
+    }
+
+    /* 2. Modal (Bada Pop-up Box) Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    /* Pop-up show karne ke liye active class */
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      width: 90%;
+      max-width: 650px;
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      display: flex;
+      gap: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      transform: scale(0.8);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #888;
+    }
+
+    .close-btn:hover {
+      color: #000;
+    }
+
+    .modal-left img {
+      width: 200px;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .modal-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .modal-right h2 {
+      margin: 0 0 8px 0;
+      color: #2c3e50;
+    }
+
+    .modal-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #27ae60;
+      margin-bottom: 12px;
+    }
+
+    .modal-description {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .buy-btn {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .buy-btn:hover {
+      background: #2980b9;
+    }
+
+    /* Mobile responsive layout */
+    @media (max-width: 600px) {
+      .modal-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .modal-left img {
+        width: 150px;
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Small Book Card -->
+  <div class="book-card" id="openCard">
+    <!-- Yahan apni book ki image link replace kar lein -->
+    <img src="./book.jpeg" alt="Book Cover">
+    <h3 class="book-title">The Art of Coding</h3>
+    <p class="book-price">₹499</p>
+  </div>
+
+  <!-- Detailed Modal Pop-up -->
+  <div class="modal-overlay" id="bookModal">
+    <div class="modal-content">
+      <button class="close-btn" id="closeModal">&times;</button>
+      
+      <div class="modal-left">
+        <!-- Badi view ke liye image -->
+        <img src="./book.jpeg" alt="Book Cover">
+      </div>
+
+      <div class="modal-right">
+        <div>
+          <h2>The Art of Coding</h2>
+          <div class="modal-price">₹499</div>
+          <!-- ~100 Words Description -->
+          <p class="modal-description">
+            Step into the captivating world of modern software design with this comprehensive guide. Whether you are starting your journey or refining your full-stack expertise, this book breaks down complex programming patterns into easy-to-digest concepts. You will discover practical strategies for writing clean, efficient, and scalable code while building real-world web applications. Packed with insights on HTML, CSS, JavaScript, and backend integration, it serves as your ultimate daily reference manual. Transform your problem-solving mindset and elevate your core development workflow to build elegant, high-performance web applications effortlessly.
+          </p>
+        </div>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const openCard = document.getElementById('openCard');
+    const bookModal = document.getElementById('bookModal');
+    const closeModal = document.getElementById('closeModal');
+
+    // Click par modal kholna
+    openCard.addEventListener('click', () => {
+      bookModal.classList.add('active');
+    });
+
+    // Close button par click karke band karna
+    closeModal.addEventListener('click', () => {
+      bookModal.classList.remove('active');
+    });
+
+    // Outside (black overlay) click par band karna
+    bookModal.addEventListener('click', (e) => {
+      if (e.target === bookModal) {
+        bookModal.classList.remove('active');
+      }
+    });
+  </script>
+
+</body>
+</html>
